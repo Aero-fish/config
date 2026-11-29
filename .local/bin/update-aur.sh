@@ -170,17 +170,17 @@ d7vk-update() {
     [ -z "$d7vk_version_file" ] && return
     d7vk_version_file="$(basename -- "$d7vk_version_file")"
 
-    for work_path in "$HOME"/.wine/*/; do
-        [ ! -d "$work_path" ] && break
-        [ ! -d "$work_path/drive_c" ] && continue
-        [ "$(basename -- "$work_path")" = "proton" ] && continue
+    for wine_path in "$HOME"/.wine/*/; do
+        [ ! -d "$wine_path" ] && break
+        [ ! -d "$wine_path/drive_c" ] && continue
+        [ "$(basename -- "$wine_path")" = "proton" ] && continue
 
-        if [ ! -f "$work_path/$d7vk_version_file" ]; then
-            echo -e "\e[31mUpdating wine prefix at '$work_path' for d7vk.\e[0m"
-            rm -f "$work_path"/d7vk_*.txt
-            touch "$work_path/$d7vk_version_file"
+        if [ ! -f "$wine_path/$d7vk_version_file" ]; then
+            echo -e "\e[31mUpdating wine prefix at '$wine_path' for d7vk.\e[0m"
+            rm -f "$wine_path"/d7vk_*.txt
+            touch "$wine_path/$d7vk_version_file"
 
-            cp "$work_path/x32"/*.dll "$work_path/drive_c/windows/syswow64"
+            cp "$work_path/x32"/*.dll "$wine_path/drive_c/windows/syswow64"
         fi
     done
 
@@ -215,18 +215,18 @@ dxvk-update() {
     [ -z "$dxvk_version_file" ] && return
     dxvk_version_file="$(basename -- "$dxvk_version_file")"
 
-    for work_path in "$HOME"/.wine/*/; do
-        [ ! -d "$work_path" ] && break
-        [ ! -d "$work_path/drive_c" ] && continue
-        [ "$(basename -- "$work_path")" = "proton" ] && continue
+    for wine_path in "$HOME"/.wine/*/; do
+        [ ! -d "$wine_path" ] && break
+        [ ! -d "$wine_path/drive_c" ] && continue
+        [ "$(basename -- "$wine_path")" = "proton" ] && continue
 
-        if [ ! -f "$work_path/$dxvk_version_file" ]; then
-            echo -e "\e[31mUpdating wine prefix at '$work_path' for dxvk.\e[0m"
-            rm -f "$work_path"/dxvk_*.txt
-            touch "$work_path/$dxvk_version_file"
+        if [ ! -f "$wine_path/$dxvk_version_file" ]; then
+            echo -e "\e[31mUpdating wine prefix at '$wine_path' for dxvk.\e[0m"
+            rm -f "$wine_path"/dxvk_*.txt
+            touch "$wine_path/$dxvk_version_file"
 
-            cp "$work_path/x64"/*.dll "$work_path/drive_c/windows/system32"
-            cp "$work_path/x32"/*.dll "$work_path/drive_c/windows/syswow64"
+            cp "$work_path/x64"/*.dll "$wine_path/drive_c/windows/system32"
+            cp "$work_path/x32"/*.dll "$wine_path/drive_c/windows/syswow64"
         fi
     done
 
@@ -266,19 +266,19 @@ dxvk-nvapi-update() {
     [ -z "$dxvk_nvapi_version_file" ] && return
     dxvk_nvapi_version_file="$(basename -- "$dxvk_nvapi_version_file")"
 
-    for work_path in "$HOME"/.wine/*/; do
-        [ ! -d "$work_path" ] && break
-        [ ! -d "$work_path/drive_c" ] && continue
-        [ "$(basename -- "$work_path")" = "proton" ] && continue
+    for wine_path in "$HOME"/.wine/*/; do
+        [ ! -d "$wine_path" ] && break
+        [ ! -d "$wine_path/drive_c" ] && continue
+        [ "$(basename -- "$wine_path")" = "proton" ] && continue
 
-        if [ ! -f "$work_path/$dxvk_nvapi_version_file" ]; then
-            echo -e "\e[31mUpdating wine prefix at '$work_path' for nvapi.\e[0m"
-            cp "$work_path/x32/nvapi.dll" "$work_path/drive_c/windows/syswow64"
-            cp "$work_path/x64/nvapi64.dll" "$work_path/drive_c/windows/system32"
-            cp "$work_path/x64/nvofapi64.dll" "$work_path/drive_c/windows/system32"
+        if [ ! -f "$wine_path/$dxvk_nvapi_version_file" ]; then
+            echo -e "\e[31mUpdating wine prefix at '$wine_path' for nvapi.\e[0m"
+            cp "$work_path/x32/nvapi.dll" "$wine_path/drive_c/windows/syswow64"
+            cp "$work_path/x64/nvapi64.dll" "$wine_path/drive_c/windows/system32"
+            cp "$work_path/x64/nvofapi64.dll" "$wine_path/drive_c/windows/system32"
 
-            rm -f "$work_path"/dxvk_nvapi_*.txt
-            touch "$work_path/$dxvk_nvapi_version_file"
+            rm -f "$wine_path"/dxvk_nvapi_*.txt
+            touch "$wine_path/$dxvk_nvapi_version_file"
         fi
     done
 
@@ -319,18 +319,18 @@ vkd3d-proton-update() {
     [ -z "$vkd3d_proton_version_file" ] && return
     vkd3d_proton_version_file="$(basename -- "$vkd3d_proton_version_file")"
 
-    for work_path in "$HOME"/.wine/*/; do
-        [ ! -d "$work_path" ] && break
-        [ ! -d "$work_path/drive_c" ] && continue
-        [ "$(basename -- "$work_path")" = "proton" ] && continue
+    for wine_path in "$HOME"/.wine/*/; do
+        [ ! -d "$wine_path" ] && break
+        [ ! -d "$wine_path/drive_c" ] && continue
+        [ "$(basename -- "$wine_path")" = "proton" ] && continue
 
-        if [ ! -f "$work_path/$vkd3d_proton_version_file" ]; then
-            echo -e "\e[31mUpdating wine prefix at '$work_path' for vkd3d-proton.\e[0m"
-            cp "$work_path/x64"/*.dll "$work_path/drive_c/windows/system32"
-            cp "$work_path/x86"/*.dll "$work_path/drive_c/windows/syswow64"
+        if [ ! -f "$wine_path/$vkd3d_proton_version_file" ]; then
+            echo -e "\e[31mUpdating wine prefix at '$wine_path' for vkd3d-proton.\e[0m"
+            cp "$work_path/x64"/*.dll "$wine_path/drive_c/windows/system32"
+            cp "$work_path/x86"/*.dll "$wine_path/drive_c/windows/syswow64"
 
-            rm -f "$work_path"/vkd3d_proton_*.txt
-            touch "$work_path/$vkd3d_proton_version_file"
+            rm -f "$wine_path"/vkd3d_proton_*.txt
+            touch "$wine_path/$vkd3d_proton_version_file"
         fi
     done
 
@@ -655,6 +655,17 @@ ingetrazo-download() {
     chmod 700 "$work_path"/{ingetrazo,ingetrazo-mcp}
 }
 
+reshade_hdr_installer-download() {
+    download_url="$(
+        curl -s -L "$1" |
+            jq -r ".assets[] | select(.name | test(\"^RHI-Setup.exe$\")) | .browser_download_url"
+    )"
+
+    _check_download_url
+    curl -L "$download_url" --output "$work_path/$version.exe"
+    chmod 600 "$work_path/$version.exe"
+}
+
 declare -A non_aur_packages=(
     ## Update proton before dxvk etc, so its dxvk/dxvk-nvapi/vkd3d-proton dlls
     ## can be updated in subsequent dxvk/dxvk-nvapi/vkd3d-proton updates.
@@ -678,6 +689,7 @@ declare -A non_aur_packages=(
     ["revealjs"]="https://api.github.com/repos/hakimel/reveal.js/releases/latest"
     ["vkd3d-proton"]="https://api.github.com/repos/HansKristian-Work/vkd3d-proton/releases/latest"
     ["yay"]="https://api.github.com/repos/Jguer/yay/releases/latest"
+    ["reshade_hdr_installer"]="https://api.github.com/repos/RankFTW/RHI/releases/latest"
 
     ["huggingface-hub"]="pip index versions --json huggingface_hub"
     # ["sglang"]="pip index versions --json sglang"
