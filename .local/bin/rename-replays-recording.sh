@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 set -e
 
-src_dir="$HOME/Pictures/ScreenRecording"
+src_dir="$HOME/Personal/Pictures/ScreenRecording"
 
 if [ ! -d "$src_dir" ]; then
     echo "'$src_dir' does not exist."
