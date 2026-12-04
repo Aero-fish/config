@@ -1,33 +1,21 @@
 #!/usr/bin/bash
 
 set -e
-[ "${UID}" -eq 0 ] && { echo "Do not run as root."; exit 0; }
+[ "${UID}" -eq 0 ] && {
+    echo "Do not run as root."
+    exit 0
+}
 
 # /tmp is used for detecting and reusing running instance.
-mkdir -p "$HOME/.config/115" "/tmp/115"
+mkdir -p "$HOME/.config/115"
 
 source /usr/local/share/bwrap_share/strict_rules
 source /usr/local/share/bwrap_share/net_addon
 
-tmpfs_path=(
-    "/boot"
-    "/etc"
-    "/home"
-    "/mnt"
-    "/opt"
-    "/root"
-    "/run"
-    "/srv"
-    "/sys"
-    "/usr"
-    "/var"
-)
-
 ro_bind_path+=(
-    "$HOME/.config/dconf"
-    "$HOME/.config/fontconfig"
-    "$HOME/.local/share/fonts"
-    "$HOME/misc/programs/115Browser"
+    "$HOME/misc/programs/115life"
+    "/var/cache/fontconfig"
+    "/tmp/.X11-unix"
 )
 
 bind_path=(
@@ -36,7 +24,6 @@ bind_path=(
 
 source /usr/local/share/bwrap_share/generate_args
 
-# Need to expose --dev-bind / /, or it will say insufficient disk when downloading.
 bwrap \
     --unshare-user \
     --unshare-ipc \
@@ -50,11 +37,17 @@ bwrap \
     --new-session \
     --die-with-parent \
     --seccomp 9 \
-    9< /usr/local/share/seccomp-filter/seccomp_filter_allow_chroot_kcmp.bpf \
+    9</usr/local/share/seccomp-filter/seccomp_filter_allow_get_mempolicy.bpf \
     \
-    --dev-bind / / \
-    "${tmpfs[@]}" \
-    --dev /dev \
+    --clearenv \
+    --setenv DBUS_SESSION_BUS_ADDRESS "$DBUS_SESSION_BUS_ADDRESS" \
+    --setenv DISPLAY "$DISPLAY" \
+    --setenv HOME "$HOME" \
+    --setenv PATH "/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/usr/lib/rustup/bin" \
+    --setenv QT_QPA_PLATFORM "wayland;xcb" \
+    --setenv WAYLAND_DISPLAY "$WAYLAND_DISPLAY" \
+    --setenv XDG_RUNTIME_DIR "$XDG_RUNTIME_DIR" \
+    \
     "${dev_bind[@]}" \
     "${tmpfs[@]}" \
     "${ro_bind[@]}" \
@@ -62,13 +55,8 @@ bwrap \
     "${hide[@]}" \
     "${unhide_ro[@]}" \
     "${unhide[@]}" \
-    --bind-try "$HOME/.config/115" "$HOME/.config/chromium" \
+    "${symbolic_link[@]}" \
+    "${remount_ro[@]}" \
     --ro-bind-try "$XDG_RUNTIME_DIR/tray-proxy" "$dbus_address" \
-    --bind-try /tmp/115 /tmp \
-    \
-    --setenv LD_LIBRARY_PATH "$HOME/misc/programs/115Browser" \
-    \
-    --chdir $HOME/misc/programs/115Browser \
-    "$HOME"/misc/programs/115Browser/115Browser \
-    --ozone-platform-hint=auto --enable-wayland-ime --wayland-text-input-version=3 \
-    >/dev/null 2>&1
+    --bind-try "$HOME/.config/115" "$HOME/life115" \
+    "$HOME/misc/programs/115life/Life115"

@@ -9,6 +9,7 @@ inhibit_programs=(
     "^$HOME/misc/repo/huggingface-hub/bin/python3 $HOME/misc/repo/huggingface-hub/bin/hf ?"
     "^$HOME/misc/repo/yt-dlp/bin/python3 $HOME/misc/repo/yt-dlp/bin/yt-dlp ?"
     "^($HOME/misc/programs/115Browser/|)115Browser"
+    "^($HOME/misc/programs/115life/|)Life115"
     "^($HOME/misc/programs/baidunetdisk/|)baidunetdisk"
     "^(/usr/bin/|/bin/|)(bash|sh) (/usr/local/share/|)wine-net .*115(chrome)?\\.exe"
     "^(/usr/bin/|/bin/|)(bash|sh) (/usr/local/share/|)wine-net .*PikPak\\.exe"
