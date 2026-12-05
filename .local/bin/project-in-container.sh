@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 set -e
 
-project_storage="$HOME/workspace/container_home_dir"
+project_storage="$HOME/workspace/project_homes"
 
 help() {
     echo "Usage: $(basename -- "$0") <project_name>"
