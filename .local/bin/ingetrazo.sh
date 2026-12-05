@@ -8,14 +8,15 @@ source /usr/local/share/bwrap_share/printer_addon
 mkdir -p "$HOME/.config/IngeTrazo/plugins" "$HOME/.local/"{share,state}"/IngeTrazo"
 
 ro_bind_path+=(
+    "$HOME/.config/blender"
+    "$HOME/misc/repo/ingetrazo"
     "/etc"
     "/opt"
-    "$HOME/misc/repo/ingetrazo"
+    "/tmp/.X11-unix"
 )
 
 bind_path=(
     "$HOME/.config/IngeTrazo"
-    "$HOME/.config/blender"
     "$HOME/.local/share/IngeTrazo"
     # "$HOME/.local/state/IngeTrazo"
     "$HOME/workspace/3d"
@@ -46,6 +47,7 @@ bwrap \
     --new-session \
     --die-with-parent \
     --seccomp 9 \
+    9</usr/local/share/seccomp-filter/seccomp_filter_tiocsti.bpf \
     \
     --setenv QT_SCALE_FACTOR 1.5 \
     \
@@ -61,4 +63,4 @@ bwrap \
     --ro-bind-try "$XDG_RUNTIME_DIR"/tray-proxy "$dbus_address" \
     "${remount_ro[@]}" \
     "${fix[@]}" \
-    "$HOME/misc/repo/ingetrazo/ingetrazo" "$@" 9</usr/local/share/seccomp-filter/seccomp_filter_tiocsti.bpf
+    "$HOME/misc/repo/ingetrazo/ingetrazo" "$@"
