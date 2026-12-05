@@ -1154,15 +1154,18 @@ mount-dev() {
 }
 
 # ---------- Shortcut to project containers ----------
-if [ -z "$_CONTAINER_" ]; then
-    for d in "$HOME/workspace/container_home_dir/"*/; do
+
+# Alias for containers
+if [ -x "$HOME/.local/bin/project-in-container.sh" ] && [ -z "$_CONTAINER_" ]; then
+    for d in "$HOME/workspace/project_homes/"*/; do
         [ ! -e "$d" ] && break
         project_name="$(basename -- "$d")"
         # shellcheck disable=SC2139
-        alias "${project_name// /_}"="$HOME/.local/bin/project-in-container.sh '${project_name}'"
+        alias "bw_${project_name// /_}"="$HOME/.local/bin/project-in-container.sh '${project_name}'"
     done
-    unset d project_name
 fi
+
+unset d project_name
 
 # ---------- Shortcut to programs ----------
 if [ -x "$HOME/misc/repo/opencode/opencode" ] && [ -x "$HOME/.local/bin/opencode.sh" ]; then
@@ -1175,10 +1178,37 @@ if [ -x "$HOME/misc/repo/hermes-agent/setup-hermes.sh" ] && [ -x "$HOME/.local/b
     alias ha="$HOME/.local/bin/hermes-agent.sh"
 fi
 
-if [ -x "$HOME/.local/bin/tmp_container.sh" ]; then
+if [ -x "$HOME/.local/bin/tmp_container.sh" ] && [ -z "$_CONTAINER_" ]; then
     # shellcheck disable=SC2139
     alias tt="$HOME/.local/bin/tmp_container.sh"
 fi
+
+# ---------- Micro vm ----------
+if [ -x "$HOME/misc/programs/micro_vm/micro_vm.sh" ]; then
+    alias kill-all-micro-vm="pkill -f '^/vm/cloud-hypervisor'"
+    # shellcheck disable=SC2139
+    alias mvm="$HOME/misc/programs/micro_vm/micro_vm.sh"
+    alias tmp_vm="HOME_MODE=tmpfs _run_vm"
+    alias img_vm="HOME_MODE=image _run_vm"
+    alias share_vm="_run_vm"
+
+    _run_vm() {
+        if "$HOME/misc/programs/micro_vm/micro_vm.sh" list | grep -q -E "^$1\s+running "; then
+            "$HOME/misc/programs/micro_vm/micro_vm.sh" shell "$1"
+        else
+            "$HOME/misc/programs/micro_vm/micro_vm.sh" run "$1"
+        fi
+    }
+
+    for d in "$HOME/workspace/project_homes/"*; do
+        [[ "$d" == *.profile ]] && continue
+        [ ! -e "$d" ] && break
+        project_name="$(basename --suffix=.img -- "$d")"
+        # shellcheck disable=SC2139
+        alias "vm_${project_name// /_}"="_run_vm '${project_name}'"
+    done
+fi
+unset d project_name
 
 # ---------- Clean up ----------
 unset this_shell
