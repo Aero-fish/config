@@ -5,7 +5,7 @@ set -e
     exit 0
 }
 
-mkdir -p "$HOME/Pictures/switch" "$HOME"/Store/Games/switch/{config,local}/{citron,"citron team"} "$HOME"/Store/Games/switch/{firmware,keys}
+mkdir -p "$HOME/Pictures/switch" "$HOME"/Games/switch/{config,local}/{citron,"citron team"} "$HOME"/Games/switch/{firmware,keys}
 
 source /usr/local/share/bwrap_share/strict_rules
 
@@ -13,19 +13,19 @@ ro_bind_path+=(
     "$HOME/.config/dconf"
     "$HOME/.local/share/fonts"
     "$HOME/misc/programs/citron"
-    "$HOME/Store/Games/switch/games/"
+    "$HOME/Games/switch/games/"
 )
 
 source /usr/local/share/bwrap_share/generate_args
 
 user_config=()
-user_config+=("--bind-try" "$HOME/Store/Games/switch/config/citron" "$HOME/.config/citron")
-user_config+=("--bind-try" "$HOME/Store/Games/switch/config/citron team" "$HOME/.config/citron team")
-user_config+=("--bind-try" "$HOME/Store/Games/switch/local/citron" "$HOME/.local/share/citron")
-user_config+=("--bind-try" "$HOME/Store/Games/switch/local/citron team" "$HOME/.local/share/citron team")
+user_config+=("--bind-try" "$HOME/Games/switch/config/citron" "$HOME/.config/citron")
+user_config+=("--bind-try" "$HOME/Games/switch/config/citron team" "$HOME/.config/citron team")
+user_config+=("--bind-try" "$HOME/Games/switch/local/citron" "$HOME/.local/share/citron")
+user_config+=("--bind-try" "$HOME/Games/switch/local/citron team" "$HOME/.local/share/citron team")
 user_config+=("--bind-try" "$HOME/Pictures/switch" "$HOME/.local/share/citron/screenshots")
-user_config+=("--bind-try" "$HOME/Store/Games/switch/firmware" "$HOME/.local/share/citron/nand")
-user_config+=("--bind-try" "$HOME/Store/Games/switch/keys" "$HOME/.local/share/citron/keys")
+user_config+=("--bind-try" "$HOME/Games/switch/firmware" "$HOME/.local/share/citron/nand")
+user_config+=("--bind-try" "$HOME/Games/switch/keys" "$HOME/.local/share/citron/keys")
 
 ## Inhibit is handled by the custom lock and suspend scripts for hyprland.
 ## So it will not lock when citron is in focus only.

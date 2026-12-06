@@ -6,6 +6,9 @@ set -e
 }
 
 mkdir -p "$HOME/Desktop" "$HOME/.config/localsend"
+if [ ! -f "$HOME/.config/localsend/shared_preferences.json" ]; then
+    touch "$HOME/.config/localsend/shared_preferences.json"
+fi
 
 source /usr/local/share/bwrap_share/strict_rules
 source /usr/local/share/bwrap_share/net_addon
@@ -48,5 +51,5 @@ bwrap \
     "${unhide_ro[@]}" \
     "${unhide[@]}" \
     "${symbolic_link[@]}" \
-    --bind-try "$HOME/.config/localsend/shared_preferences.json" "$HOME/.local/share/localsend_app/shared_preferences.json" \
+    --bind-try "$HOME/.config/localsend/shared_preferences.json" "$HOME/.local/share/org.localsend.localsend_app/shared_preferences.json" \
     "$HOME/misc/repo/localsend/AppRun"
