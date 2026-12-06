@@ -67,6 +67,8 @@ fi
 
 if lspci | grep -E "(VGA|Display controller)" | grep -q "NVIDIA"; then
     value="$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits)"
+    printf -v value "%.0f" "$value" ## Float to int. Bash does not support float
+
     [ "$value" -gt "$gpu_max_temp" ] && gpu_max_temp="$value"
     tooltip="$tooltip\nNvidia GPU:  $value"
 fi
