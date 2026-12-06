@@ -2184,6 +2184,7 @@ map gD          cd ~/Downloads
 map gd          cd ~/Desktop
 map gh          cd ~
 map gi          goto_phone
+map gm          cd ~/misc/my_processes
 map ~           push :cd<space>~
 map gP          cd /srv/smb/printer
 map gp          cd ~/Personal/Pictures
