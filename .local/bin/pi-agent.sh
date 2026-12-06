@@ -150,7 +150,7 @@ bwrap \
     --perms 444 --file 7 /etc/passwd \
     --perms 444 --file 8 /etc/group \
     "${remount_ro[@]}" \
-    "$agent_path"/pi "$@" \
+    "$agent_path"/pi --offline "$@" \
     9</usr/local/share/seccomp-filter/seccomp_filter_tiocsti.bpf \
     7< <(echo "$user_name:x:$user_id:$user_id::$HOME:/bin/nologin") \
     8< <(echo "$user_name:x:$user_id:")
