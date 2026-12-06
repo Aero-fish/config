@@ -265,6 +265,12 @@ ffmpeg-stream-extract() {
     ffmpeg -i "$1" -map 0:"$2" -c copy "$3"
 }
 
+ffmpeg-youtube-subtitle-extract() {
+    filename="$(basename -- "$1")"
+    filename="${filename%.*}"
+    ffmpeg -i "$1" -map 0:s:0 -c:s srt "${filename}.srt"
+}
+
 mkv-stream-extract() {
     mkvextract "$1" tracks "$2:$3"
 }
