@@ -43,16 +43,17 @@ if [ -d "$model_path" ]; then
 fi
 
 mkdir -p "$model_path"
-token_args=()
+token_env=()
 if [ -f "$token_path" ]; then
-    token_args+=("--token" "$(cat "$token_path")")
+    token_env+=("--setenv" "HF_TOKEN" "$(cat "$token_path")")
 fi
 
 /usr/local/bin/generic_bwrap \
     --setenv HF_HUB_DISABLE_TELEMETRY 1 \
+    "${token_env[@]}" \
     --bind "$model_path" "$model_path" \
     --ro-bind "$hf_path" "$hf_path" \
-    "$hf_bin" download "${token_args[@]}" --local-dir "$model_path" "$model" "${include_paths[@]}"
+    "$hf_bin" download --local-dir "$model_path" "$model" "${include_paths[@]}"
 
 exit_code="$?"
 if [ "$exit_code" = 0 ]; then
