@@ -1190,28 +1190,30 @@ if [ -x "$HOME/.local/bin/tmp_container.sh" ] && [ -z "$_CONTAINER_" ]; then
 fi
 
 # ---------- Micro vm ----------
-if [ -x "$HOME/misc/programs/micro_vm/micro_vm.sh" ]; then
+if [ -x "$HOME/misc/programs/micro_vm/microvm.sh" ]; then
     alias kill-all-micro-vm="pkill -f '^/vm/cloud-hypervisor'"
     # shellcheck disable=SC2139
-    alias mvm="$HOME/misc/programs/micro_vm/micro_vm.sh"
+    alias mvm="$HOME/misc/programs/micro_vm/microvm.sh"
     alias tmp_vm="HOME_MODE=tmpfs _run_vm"
     alias img_vm="HOME_MODE=image _run_vm"
     alias share_vm="_run_vm"
+    eval "$($HOME/misc/programs/micro_vm/microvm.sh completion)"
 
     _run_vm() {
-        if "$HOME/misc/programs/micro_vm/micro_vm.sh" list | grep -q -E "^$1\s+running "; then
-            "$HOME/misc/programs/micro_vm/micro_vm.sh" shell "$1"
+        if "$HOME/misc/programs/micro_vm/microvm.sh" list | grep -q -E "^$1\s+running "; then
+            "$HOME/misc/programs/micro_vm/microvm.sh" shell "$1"
         else
-            "$HOME/misc/programs/micro_vm/micro_vm.sh" run "$1"
+            "$HOME/misc/programs/micro_vm/microvm.sh" run "$1"
         fi
     }
 
-    for d in "$HOME/workspace/project_homes/"*; do
-        [[ "$d" == *.profile ]] && continue
+    for d in "$HOME/workspace/projects/"*/; do
         [ ! -e "$d" ] && break
-        project_name="$(basename --suffix=.img -- "$d")"
-        # shellcheck disable=SC2139
-        alias "vm_${project_name// /_}"="_run_vm '${project_name}'"
+        if [ -f "$d/microvm.conf" ]; then
+            project_name="$(basename "$d")"
+            # shellcheck disable=SC2139
+            alias "vm_${project_name// /_}"="_run_vm '${project_name}'"
+        fi
     done
 fi
 unset d project_name
