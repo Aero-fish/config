@@ -1,11 +1,11 @@
 #!/usr/bin/bash
 set -e
 
-project_storage="$HOME/workspace/project_homes"
+project_storage="$HOME/workspace/projects"
 
 help() {
     echo "Usage: $(basename -- "$0") <project_name>"
-    echo "Container HOME will be mounted from '$project_storage/<project_name>'"
+    echo "Container HOME will be mounted from '$project_storage/<project_name>/home'"
     exit 0
 }
 
@@ -72,9 +72,14 @@ if [ "$project_name" == "tmp_container" ]; then
 
 else
     ## Let instance of a project share the same HOME and tmpfs
-    container_path="$project_storage/$project_name"
+    container_path="$project_storage/$project_name/home"
     run_path="$XDG_RUNTIME_DIR/projects/$project_name/run"
     tmp_path="$XDG_RUNTIME_DIR/projects/$project_name/tmp"
+    if [ -e "${container_path}.img" ]; then
+        echo "${container_path}.img exists. The project is an image based vm," \
+            "does not have a shared home."
+        exit 1
+    fi
 
     mkdir -p "$container_path/.cache/zsh" "$run_path" "$tmp_path"
 
@@ -137,8 +142,6 @@ extra_args+=(
     "--bind-try" "$HOME/.config/ai/agent_configs" "$HOME/.config/ai/agent_configs"
     "--bind-try" "$HOME/.config/ai/skills" "$HOME/.config/ai/skills"
 )
-
-
 
 ## '--new-session' breaks lf, and maybe some other tools.
 ## Use another disposable container to do testing on the generated code.
