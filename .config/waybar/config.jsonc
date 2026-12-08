@@ -13,7 +13,7 @@
         "tray",
         "custom/replay",
         "custom/recorder",
-        "custom/podman",
+        "custom/services",
         "battery",
         "pulseaudio#output",
         "pulseaudio#mic",
@@ -318,9 +318,9 @@
         "signal": 12,
         "tooltip": false
     },
-    "custom/podman": {
-        "exec-if": "[ -f $HOME/.config/waybar/scripts/check-podman.sh ]",
-        "exec": "$HOME/.config/waybar/scripts/check-podman.sh",
+    "custom/services": {
+        "exec-if": "[ -f $HOME/.config/waybar/scripts/check-services.sh ]",
+        "exec": "$HOME/.config/waybar/scripts/check-services.sh",
         "format": "{}",
         "interval": 20,
         "return-type": "json",

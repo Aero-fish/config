@@ -79,7 +79,7 @@ tooltip label {
 #custom-mail,
 #custom-mail_sync,
 #custom-pacman,
-#custom-podman,
+#custom-services,
 #custom-power_button,
 #custom-recorder,
 #custom-replay,
@@ -213,7 +213,7 @@ tooltip label {
     color: tomato;
 }
 
-#custom-podman {
+#custom-services {
     color: gold;
 }
 
