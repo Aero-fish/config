@@ -107,6 +107,8 @@ done
 user_name="$(id -n -u)"
 user_id="$(id -u)"
 
+[ -x "$HOME/misc/programs/ai_scripts/pi-ctx-sync.sh" ] && "$HOME/misc/programs/ai_scripts/pi-ctx-sync.sh" >/dev/null
+
 bwrap \
     --unshare-user \
     --unshare-ipc \
@@ -121,6 +123,8 @@ bwrap \
     --seccomp 9 \
     \
     --clearenv \
+    --setenv PI_MODEL "$PI_MODEL" \
+    \
     --setenv COLORTERM truecolor \
     --setenv DBUS_SESSION_BUS_ADDRESS "$DBUS_SESSION_BUS_ADDRESS" \
     --setenv DISPLAY "$DISPLAY" \
