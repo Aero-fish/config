@@ -18,10 +18,16 @@ return {
             attachments = { title = "attached" },
         },
         expand_startup_details = false,
-        layout = {
-            side = {
-                width = 0.4
-            },
+        keymaps = {
+            global = false,
+            -- toggle = "<leader>ap", -- open in the side layout and focus the prompt
+            -- new_tab = "<leader>ap", -- :pinewtab
+            -- model = "<leader>am", -- :piselectmodel
+            -- model_all = "<leader>am", -- :piselectmodelall
+            -- sessions = "<leader>as", -- :pisessions
+            -- resume = "<leader>ar", -- :piresume
+            -- tree = "<leader>at", -- :pitree
+            -- tasks = false, -- :pitasks — opt-in, no mapping by default
         },
     },
     cmd = {
