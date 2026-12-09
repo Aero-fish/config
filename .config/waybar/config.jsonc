@@ -322,7 +322,7 @@
         "exec-if": "[ -f $HOME/.config/waybar/scripts/check-services.sh ]",
         "exec": "$HOME/.config/waybar/scripts/check-services.sh",
         "format": "{}",
-        "interval": 20,
+        "interval": 10,
         "return-type": "json",
         "tooltip": true
     },
