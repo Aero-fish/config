@@ -8,9 +8,9 @@ current_script_dir="$(
 inhibit_programs=(
     "^$HOME/misc/repo/huggingface-hub/bin/python3 $HOME/misc/repo/huggingface-hub/bin/hf ?"
     "^$HOME/misc/repo/yt-dlp/bin/python3 $HOME/misc/repo/yt-dlp/bin/yt-dlp ?"
-    "^($HOME/misc/programs/115Browser/|)115Browser"
     "^($HOME/misc/programs/115life/|)Life115"
     "^($HOME/misc/programs/baidunetdisk/|)baidunetdisk"
+    "^($HOME/misc/programs/micro_vm/|/vm/|)cloud-hypervisor"
     "^(/usr/bin/|/bin/|)(bash|sh) (/usr/local/share/|)wine-net .*115(chrome)?\\.exe"
     "^(/usr/bin/|/bin/|)(bash|sh) (/usr/local/share/|)wine-net .*PikPak\\.exe"
     "^(/usr/bin/|/bin/|)7z ?"
