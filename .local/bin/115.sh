@@ -6,15 +6,15 @@ set -e
     exit 0
 }
 
-# /tmp is used for detecting and reusing running instance.
-mkdir -p "$HOME/.config/115"
+## Somehow have to mount a dir as HOME. --tmpfs won't work
+home_dir="$XDG_RUNTIME_DIR/HOME115"
+mkdir -p "$HOME/.config/115" "$home_dir"
 
 source /usr/local/share/bwrap_share/strict_rules
 source /usr/local/share/bwrap_share/net_addon
 
 ro_bind_path+=(
     "$HOME/misc/programs/115life"
-    "/var/cache/fontconfig"
     "/tmp/.X11-unix"
 )
 
@@ -50,6 +50,7 @@ bwrap \
     \
     "${dev_bind[@]}" \
     "${tmpfs[@]}" \
+    --bind-try "$home_dir" "$HOME" \
     "${ro_bind[@]}" \
     "${bind[@]}" \
     "${hide[@]}" \
