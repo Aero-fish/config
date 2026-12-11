@@ -25,6 +25,7 @@ ro_bind_path+=(
     "$HOME/misc/repo/dxvk-nvapi/layer"
     "$proton_path"
     "/etc/ld.so.cache"
+    "/tmp/.X11-unix"
 )
 
 bind_path=(
